@@ -69,7 +69,7 @@ SmartPanel {
     return height + (count + 1) * Style.marginL;
   }
 
-  readonly property int profileHeight: Math.round(64 * Style.uiScaleRatio)
+  readonly property int profileHeight: Math.round(130 * Style.uiScaleRatio)
   readonly property int shortcutsHeight: Math.round(52 * Style.uiScaleRatio)
   readonly property int audioHeight: Math.round(60 * Style.uiScaleRatio)
   readonly property int brightnessHeight: Math.round(60 * Style.uiScaleRatio)

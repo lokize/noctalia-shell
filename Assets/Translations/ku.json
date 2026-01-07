@@ -974,6 +974,62 @@
     "suspend": "Rawestîne",
     "title": "Menuya danişînê"
   },
+  "profiles": {
+    "title": "Profîl",
+    "description": "Profîlay veavakerînê ava bike û bireve bike da ku bi lez di nav mîzbandiniên cuda de biguherin.",
+    "current-profile": "Profîlê naha: {profile}",
+    "active": "Çalak",
+    "default": "Profîlê standard",
+    "custom": "Profîlê taybet",
+    "switch": "Biguhere",
+    "create-new": "Profîlê ava bike",
+    "import": "Hênan bike",
+    "export": "Derîne",
+    "export-current": "Profîlê niha derîne",
+    "create-dialog": {
+      "title": "Profîlê nû ava bike",
+      "description": "Ji bo profîlê xwe yê nû navek bidin. Hûn dikarin mîzbandinan ji profîlê niha kopî bikin an ji nirxan standard dest pê bikin.",
+      "name-placeholder": "Nava profîlê",
+      "copy-current": "Mîzbandinan ji profîlê niha kopî bike"
+    },
+    "rename-dialog": {
+      "title": "Navê profîlê biguhorrîne"
+    },
+    "delete-dialog": {
+      "title": "Profîlê jebîne",
+      "description": "Ma hûn bawer in ku hûn dixwazin profîlê '{profile}' jebînin? Ev kar nayete vegerandin."
+    },
+    "export-dialog": {
+      "title": "Profîlê derîne",
+      "description": "Veavakarînê profîlê niha ji bo pştê-girtinê an parêavdanê di pelîk de derîne."
+    },
+    "import-dialog": {
+      "title": "Profîlê hênan bike",
+      "description": "Profîlê ji pelekî beriya niha hatiye derînandin hênan bike.",
+      "name-placeholder": "Nava profîlê hênanbirî",
+      "file-placeholder": "Pelê profîlê bijart bike (.tar.gz)"
+    },
+    "created-title": "Profîl ava bi",
+    "created-description": "Profîlê '{profile}' bi ser ketî hat avakirin.",
+    "switched-title": "Profîl guherand",
+    "switched-description": "Guherin li profîlê '{profile}'. Şel ji nû ve tê barkirin...",
+    "renamed-title": "Navê profîlê guherrand",
+    "renamed-description": "Navê profîlê ji '{old}' bo '{new}' hat guherandin.",
+    "deleted-title": "Profîl hat jebirîn",
+    "deleted-description": "Profîlê '{profile}' hat jebîrin.",
+    "exported-title": "Profîl hat derînan",
+    "exported-description": "Profîl hat derînan bo {file}",
+    "imported-title": "Profîl hat hînan",
+    "imported-description": "Profîlê '{profile}' bi serketî hat hînan.",
+    "error-title": "Şaşîyeka profîlê",
+    "error-exists": "Profîlek bi vî navî jî heye.",
+    "error-create": "Avakirinê profîlê ser neket. Piştrâst bikin ku nav cuda ye.",
+    "error-switch": "Guherinê profîlê ser neket.",
+    "error-rename": "Navê profîlê nehat guhartin.",
+    "error-delete": "Jebîrina profîlê ser neket.",
+    "error-export": "Derînanê profîlê ser neket.",
+    "error-import": "Hînanê profîlê ser neket."
+  },
   "settings": {
     "about": {
       "contributors": {

@@ -974,6 +974,62 @@
     "suspend": "Askıya al",
     "title": "Oturum Menüsü"
   },
+  "profiles": {
+    "title": "Profiller",
+    "description": "Farklı kurulumlar arasında hızlıca geçiş yapmak için yapılandırma profilleri oluşturun ve yönetin.",
+    "current-profile": "Mevcut profil: {profile}",
+    "active": "Aktif",
+    "default": "Varsayılan profil",
+    "custom": "Özel profil",
+    "switch": "Değiştir",
+    "create-new": "Profil Oluştur",
+    "import": "İçe Aktar",
+    "export": "Dışa Aktar",
+    "export-current": "Mevcut Profili Dışa Aktar",
+    "create-dialog": {
+      "title": "Yeni Profil Oluştur",
+      "description": "Yeni profiliniz için bir ad girin. Mevcut profilden ayarları kopyalayabilir veya varsayılanlarla başlayabilirsiniz.",
+      "name-placeholder": "Profil adı",
+      "copy-current": "Mevcut profilden ayarları kopyala"
+    },
+    "rename-dialog": {
+      "title": "Profili Yeniden Adlandır"
+    },
+    "delete-dialog": {
+      "title": "Profili Sil",
+      "description": "'{profile}' profilini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
+    },
+    "export-dialog": {
+      "title": "Profili Dışa Aktar",
+      "description": "Mevcut profil yapılandırmasını yedekleme veya paylaşma için bir dosyaya aktarın."
+    },
+    "import-dialog": {
+      "title": "Profili İçe Aktar",
+      "description": "Daha önce dışa aktarılan bir dosyadan profil içe aktarın.",
+      "name-placeholder": "İçe aktarılan profil için ad",
+      "file-placeholder": "Profil dosyasını seçin (.tar.gz)"
+    },
+    "created-title": "Profil Oluşturuldu",
+    "created-description": "'{profile}' profili başarıyla oluşturuldu.",
+    "switched-title": "Profil Değiştirildi",
+    "switched-description": "'{profile}' profiline geçildi. Kabuk yeniden yükleniyor...",
+    "renamed-title": "Profil Yeniden Adlandırıldı",
+    "renamed-description": "Profil '{old}' adından '{new}' adına değiştirildi.",
+    "deleted-title": "Profil Silindi",
+    "deleted-description": "'{profile}' profili silindi.",
+    "exported-title": "Profil Dışa Aktarıldı",
+    "exported-description": "Profil {file} konumuna aktarıldı",
+    "imported-title": "Profil İçe Aktarıldı",
+    "imported-description": "'{profile}' profili başarıyla içe aktarıldı.",
+    "error-title": "Profil Hatası",
+    "error-exists": "Bu adda bir profil zaten mevcut.",
+    "error-create": "Profil oluşturulamadı. Adın benzersiz olduğundan emin olun.",
+    "error-switch": "Profil değiştirilemedi.",
+    "error-rename": "Profil yeniden adlandırılamadı.",
+    "error-delete": "Profil silinemedi.",
+    "error-export": "Profil dışa aktarılamadı.",
+    "error-import": "Profil içe aktarılamadı."
+  },
   "settings": {
     "about": {
       "contributors": {

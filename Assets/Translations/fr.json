@@ -977,6 +977,62 @@
     "suspend": "Mettre en veille",
     "title": "Menu de session"
   },
+  "profiles": {
+    "title": "Profils",
+    "description": "Créez et gérez des profils de configuration pour basculer rapidement entre différentes configurations.",
+    "current-profile": "Profil actuel : {profile}",
+    "active": "Actif",
+    "default": "Profil par défaut",
+    "custom": "Profil personnalisé",
+    "switch": "Changer",
+    "create-new": "Créer un profil",
+    "import": "Importer",
+    "export": "Exporter",
+    "export-current": "Exporter le profil actuel",
+    "create-dialog": {
+      "title": "Créer un nouveau profil",
+      "description": "Entrez un nom pour votre nouveau profil. Vous pouvez copier les paramètres du profil actuel ou commencer avec les valeurs par défaut.",
+      "name-placeholder": "Nom du profil",
+      "copy-current": "Copier les paramètres du profil actuel"
+    },
+    "rename-dialog": {
+      "title": "Renommer le profil"
+    },
+    "delete-dialog": {
+      "title": "Supprimer le profil",
+      "description": "Êtes-vous sûr de vouloir supprimer le profil '{profile}' ? Cette action ne peut pas être annulée."
+    },
+    "export-dialog": {
+      "title": "Exporter le profil",
+      "description": "Exportez la configuration du profil actuel dans un fichier pour sauvegarde ou partage."
+    },
+    "import-dialog": {
+      "title": "Importer un profil",
+      "description": "Importez un profil à partir d'un fichier précédemment exporté.",
+      "name-placeholder": "Nom pour le profil importé",
+      "file-placeholder": "Sélectionner un fichier de profil (.tar.gz)"
+    },
+    "created-title": "Profil créé",
+    "created-description": "Le profil '{profile}' a été créé avec succès.",
+    "switched-title": "Profil changé",
+    "switched-description": "Basculé vers le profil '{profile}'. Rechargement du shell...",
+    "renamed-title": "Profil renommé",
+    "renamed-description": "Profil renommé de '{old}' à '{new}'.",
+    "deleted-title": "Profil supprimé",
+    "deleted-description": "Le profil '{profile}' a été supprimé.",
+    "exported-title": "Profil exporté",
+    "exported-description": "Profil exporté vers {file}",
+    "imported-title": "Profil importé",
+    "imported-description": "Profil '{profile}' importé avec succès.",
+    "error-title": "Erreur de profil",
+    "error-exists": "Un profil avec ce nom existe déjà.",
+    "error-create": "Échec de la création du profil. Assurez-vous que le nom est unique.",
+    "error-switch": "Échec du changement de profil.",
+    "error-rename": "Échec du renommage du profil.",
+    "error-delete": "Échec de la suppression du profil.",
+    "error-export": "Échec de l'exportation du profil.",
+    "error-import": "Échec de l'importation du profil."
+  },
   "settings": {
     "about": {
       "contributors": {

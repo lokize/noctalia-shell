@@ -5,12 +5,34 @@ import Quickshell
 import Quickshell.Io
 import "../../Helpers/sha256.js" as Crypto
 import qs.Commons
+import qs.Services.Noctalia
 
 Singleton {
   id: root
 
   readonly property string pluginsDir: Settings.configDir + "plugins"
-  readonly property string pluginsFile: Settings.configDir + "plugins.json"
+  
+  // Plugin file path - now profile-aware
+  property string pluginsFile: getPluginsFilePath()
+  
+  function getPluginsFilePath() {
+    // Use ProfileService to get the correct path based on active profile
+    if (ProfileService.currentProfile === "default") {
+      return Settings.configDir + "plugins.json";
+    }
+    return Settings.configDir + "profiles/" + ProfileService.currentProfile + "/plugins.json";
+  }
+  
+  // Watch for profile changes and reload plugins
+  Connections {
+    target: ProfileService
+    function onProfileChanged() {
+      Logger.i("PluginRegistry", "Profile changed, reloading plugins from new profile");
+      root.pluginsFile = root.getPluginsFilePath();
+      pluginsFileView.path = root.pluginsFile;
+      pluginsFileView.reload();
+    }
+  }
 
   // Official source URL - plugins from this source keep plain IDs
   readonly property string officialSourceUrl: "https://github.com/noctalia-dev/noctalia-plugins"

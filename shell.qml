@@ -47,6 +47,9 @@ ShellRoot {
 
     // Initialize plugin system early so Settings can validate plugin widgets
     PluginRegistry.init();
+    
+    // Initialize profile system
+    ProfileService.ensureProfilesDirectory();
   }
 
   Connections {

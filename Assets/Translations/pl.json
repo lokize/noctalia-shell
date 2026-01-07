@@ -974,6 +974,62 @@
     "suspend": "Uśpij",
     "title": "Menu sesji"
   },
+  "profiles": {
+    "title": "Profile",
+    "description": "Twórz i zarządzaj profilami konfiguracji, aby szybko przełączać się między różnymi ustawieniami.",
+    "current-profile": "Aktualny profil: {profile}",
+    "active": "Aktywny",
+    "default": "Profil domyślny",
+    "custom": "Profil niestandardowy",
+    "switch": "Przełącz",
+    "create-new": "Utwórz profil",
+    "import": "Importuj",
+    "export": "Eksportuj",
+    "export-current": "Eksportuj bieżący profil",
+    "create-dialog": {
+      "title": "Utwórz nowy profil",
+      "description": "Wprowadź nazwę nowego profilu. Możesz skopiować ustawienia z bieżącego profilu lub zacząć z domyślnymi.",
+      "name-placeholder": "Nazwa profilu",
+      "copy-current": "Kopiuj ustawienia z bieżącego profilu"
+    },
+    "rename-dialog": {
+      "title": "Zmień nazwę profilu"
+    },
+    "delete-dialog": {
+      "title": "Usuń profil",
+      "description": "Czy na pewno chcesz usunąć profil '{profile}'? Tej operacji nie można cofnąć."
+    },
+    "export-dialog": {
+      "title": "Eksportuj profil",
+      "description": "Eksportuj bieżącą konfigurację profilu do pliku w celu utworzenia kopii zapasowej lub udostępnienia."
+    },
+    "import-dialog": {
+      "title": "Importuj profil",
+      "description": "Importuj profil z wcześniej wyeksportowanego pliku.",
+      "name-placeholder": "Nazwa importowanego profilu",
+      "file-placeholder": "Wybierz plik profilu (.tar.gz)"
+    },
+    "created-title": "Profil utworzony",
+    "created-description": "Profil '{profile}' został pomyślnie utworzony.",
+    "switched-title": "Profil przełączony",
+    "switched-description": "Przełączono na profil '{profile}'. Ponowne ładowanie powłoki...",
+    "renamed-title": "Profil zmieniono",
+    "renamed-description": "Zmieniono nazwę profilu z '{old}' na '{new}'.",
+    "deleted-title": "Profil usunięty",
+    "deleted-description": "Profil '{profile}' został usunięty.",
+    "exported-title": "Profil wyeksportowany",
+    "exported-description": "Profil wyeksportowany do {file}",
+    "imported-title": "Profil zaimportowany",
+    "imported-description": "Profil '{profile}' zaimportowano pomyślnie.",
+    "error-title": "Błąd profilu",
+    "error-exists": "Profil o tej nazwie już istnieje.",
+    "error-create": "Nie udało się utworzyć profilu. Upewnij się, że nazwa jest unikalna.",
+    "error-switch": "Nie udało się przełączyć profilu.",
+    "error-rename": "Nie udało się zmienić nazwy profilu.",
+    "error-delete": "Nie udało się usunąć profilu.",
+    "error-export": "Nie udało się wyeksportować profilu.",
+    "error-import": "Nie udało się zaimportować profilu."
+  },
   "settings": {
     "about": {
       "contributors": {

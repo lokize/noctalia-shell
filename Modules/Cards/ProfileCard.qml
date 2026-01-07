@@ -16,75 +16,83 @@ NBox {
 
   property string uptimeText: "--"
 
-  RowLayout {
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
+  ColumnLayout {
+    anchors.fill: parent
     anchors.margins: Style.marginM
     spacing: Style.marginM
 
-    NImageRounded {
-      Layout.preferredWidth: Math.round(Style.baseWidgetSize * 1.25 * Style.uiScaleRatio)
-      Layout.preferredHeight: Math.round(Style.baseWidgetSize * 1.25 * Style.uiScaleRatio)
-      radius: Layout.preferredWidth / 2
-      imagePath: Settings.preprocessPath(Settings.data.general.avatarImage)
-      fallbackIcon: "person"
-      borderColor: Color.mPrimary
-      borderWidth: Style.borderS * 1.5
-    }
-
-    ColumnLayout {
-      Layout.fillWidth: true
-      spacing: Style.marginXXS
-      NText {
-        text: HostService.displayName
-        font.weight: Style.fontWeightBold
-      }
-      NText {
-        text: I18n.tr("system.uptime", {
-                        "uptime": uptimeText
-                      })
-        pointSize: Style.fontSizeS
-        color: Color.mOnSurfaceVariant
-      }
-    }
-
+    // Top row with avatar, user info and buttons
     RowLayout {
-      spacing: Style.marginS
-      Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-      Item {
+      Layout.fillWidth: true
+      spacing: Style.marginM
+
+      NImageRounded {
+        Layout.preferredWidth: Math.round(Style.baseWidgetSize * 1.25 * Style.uiScaleRatio)
+        Layout.preferredHeight: Math.round(Style.baseWidgetSize * 1.25 * Style.uiScaleRatio)
+        radius: Layout.preferredWidth / 2
+        imagePath: Settings.preprocessPath(Settings.data.general.avatarImage)
+        fallbackIcon: "person"
+        borderColor: Color.mPrimary
+        borderWidth: Style.borderS * 1.5
+      }
+
+      ColumnLayout {
         Layout.fillWidth: true
-      }
-      NIconButton {
-        icon: "settings"
-        tooltipText: I18n.tr("tooltips.open-settings")
-        onClicked: {
-          // Better close the control center in case the settings open in a separate window
-          PanelService.openedPanel?.close();
-
-          var panel = PanelService.getPanel("settingsPanel", screen);
-          panel.requestedTab = SettingsPanel.Tab.General;
-          panel.open();
+        spacing: Style.marginXXS
+        NText {
+          text: HostService.displayName
+          font.weight: Style.fontWeightBold
+        }
+        NText {
+          text: I18n.tr("system.uptime", {
+                          "uptime": uptimeText
+                        })
+          pointSize: Style.fontSizeS
+          color: Color.mOnSurfaceVariant
         }
       }
 
-      NIconButton {
-        icon: "power"
-        tooltipText: I18n.tr("tooltips.session-menu")
-        onClicked: {
-          PanelService.getPanel("sessionMenuPanel", screen)?.open();
-          PanelService.getPanel("controlCenterPanel", screen)?.close();
+      RowLayout {
+        spacing: Style.marginS
+        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+        Item {
+          Layout.fillWidth: true
         }
-      }
+        NIconButton {
+          icon: "settings"
+          tooltipText: I18n.tr("tooltips.open-settings")
+          onClicked: {
+            // Better close the control center in case the settings open in a separate window
+            PanelService.openedPanel?.close();
 
-      NIconButton {
-        icon: "close"
-        tooltipText: I18n.tr("tooltips.close")
-        onClicked: {
-          PanelService.getPanel("controlCenterPanel", screen)?.close();
+            var panel = PanelService.getPanel("settingsPanel", screen);
+            panel.requestedTab = SettingsPanel.Tab.General;
+            panel.open();
+          }
+        }
+
+        NIconButton {
+          icon: "power"
+          tooltipText: I18n.tr("tooltips.session-menu")
+          onClicked: {
+            PanelService.getPanel("sessionMenuPanel", screen)?.open();
+            PanelService.getPanel("controlCenterPanel", screen)?.close();
+          }
+        }
+
+        NIconButton {
+          icon: "close"
+          tooltipText: I18n.tr("tooltips.close")
+          onClicked: {
+            PanelService.getPanel("controlCenterPanel", screen)?.close();
+          }
         }
       }
+    }
+
+    // Profile switcher row
+    NProfileSwitcher {
+      Layout.fillWidth: true
     }
   }
 

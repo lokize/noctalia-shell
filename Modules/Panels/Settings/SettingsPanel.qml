@@ -87,6 +87,7 @@ SmartPanel {
     Network,
     Notifications,
     Plugins,
+    Profiles,
     ScreenRecorder,
     SessionMenu,
     SystemMonitor,

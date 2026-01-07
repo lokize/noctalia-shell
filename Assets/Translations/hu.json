@@ -974,6 +974,62 @@
     "suspend": "Felfüggesztés",
     "title": "Munkamenet menü"
   },
+  "profiles": {
+    "title": "Profilok",
+    "description": "Hozzon létre és kezeljen konfigurációs profilokat a különböző beállítások közötti gyors váltáshoz.",
+    "current-profile": "Aktuális profil: {profile}",
+    "active": "Aktív",
+    "default": "Alapértelmezett profil",
+    "custom": "Egyéni profil",
+    "switch": "Váltás",
+    "create-new": "Profil létrehozása",
+    "import": "Importálás",
+    "export": "Exportálás",
+    "export-current": "Jelenlegi profil exportálása",
+    "create-dialog": {
+      "title": "Új profil létrehozása",
+      "description": "Adjon nevet az új profilnak. Másolhatja a beállításokat a jelenlegi profilból, vagy kezdheti az alapértelmezett értékekkel.",
+      "name-placeholder": "Profil neve",
+      "copy-current": "Beállítások másolása a jelenlegi profilból"
+    },
+    "rename-dialog": {
+      "title": "Profil átnevezése"
+    },
+    "delete-dialog": {
+      "title": "Profil törlése",
+      "description": "Biztosan törölni szeretné a(z) '{profile}' profilt? Ez a művelet nem vonható vissza."
+    },
+    "export-dialog": {
+      "title": "Profil exportálása",
+      "description": "Exportálja a jelenlegi profil konfigurációját fájlba biztonsági mentéshez vagy megosztáshoz."
+    },
+    "import-dialog": {
+      "title": "Profil importálása",
+      "description": "Importáljon profilt egy korábban exportált fájlból.",
+      "name-placeholder": "Importált profil neve",
+      "file-placeholder": "Profilfájl kiválasztása (.tar.gz)"
+    },
+    "created-title": "Profil létrehozva",
+    "created-description": "A(z) '{profile}' profil sikeresen létrejött.",
+    "switched-title": "Profil váltva",
+    "switched-description": "Váltás a(z) '{profile}' profilra. Shell újratöltése...",
+    "renamed-title": "Profil átnevezve",
+    "renamed-description": "A profil átnevezve erről: '{old}' erre: '{new}'.",
+    "deleted-title": "Profil törölve",
+    "deleted-description": "A(z) '{profile}' profil törölve.",
+    "exported-title": "Profil exportálva",
+    "exported-description": "Profil exportálva ide: {file}",
+    "imported-title": "Profil importálva",
+    "imported-description": "A(z) '{profile}' profil sikeresen importálva.",
+    "error-title": "Profilhiba",
+    "error-exists": "Már létezik ilyen nevű profil.",
+    "error-create": "A profil létrehozása nem sikerült. Győződjön meg róla, hogy a név egyedi.",
+    "error-switch": "A profilváltás nem sikerült.",
+    "error-rename": "A profil átnevezése nem sikerült.",
+    "error-delete": "A profil törlése nem sikerült.",
+    "error-export": "A profil exportálása nem sikerült.",
+    "error-import": "A profil importálása nem sikerült."
+  },
   "settings": {
     "about": {
       "contributors": {

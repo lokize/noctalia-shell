@@ -592,10 +592,15 @@
   "common": {
     "add": "Add",
     "apply": "Apply",
+    "browse": "Browse",
     "cancel": "Cancel",
     "check-settings": "Check Settings for details",
     "close": "Close",
+    "create": "Create",
+    "delete": "Delete",
+    "import": "Import",
     "no": "No",
+    "rename": "Rename",
     "save": "Save",
     "yes": "Yes"
   },
@@ -995,6 +1000,62 @@
     "shutdown": "Shutdown",
     "suspend": "Suspend",
     "title": "Session Menu"
+  },
+  "profiles": {
+    "title": "Profiles",
+    "description": "Create and manage configuration profiles to quickly switch between different setups.",
+    "current-profile": "Current profile: {profile}",
+    "active": "Active",
+    "default": "Default profile",
+    "custom": "Custom profile",
+    "switch": "Switch",
+    "create-new": "Create Profile",
+    "import": "Import",
+    "export": "Export",
+    "export-current": "Export Current Profile",
+    "create-dialog": {
+      "title": "Create New Profile",
+      "description": "Enter a name for your new profile. You can copy settings from the current profile or start with defaults.",
+      "name-placeholder": "Profile name",
+      "copy-current": "Copy settings from current profile"
+    },
+    "rename-dialog": {
+      "title": "Rename Profile"
+    },
+    "delete-dialog": {
+      "title": "Delete Profile",
+      "description": "Are you sure you want to delete the profile '{profile}'? This action cannot be undone."
+    },
+    "export-dialog": {
+      "title": "Export Profile",
+      "description": "Export the current profile configuration to a file for backup or sharing."
+    },
+    "import-dialog": {
+      "title": "Import Profile",
+      "description": "Import a profile from a previously exported file.",
+      "name-placeholder": "Name for imported profile",
+      "file-placeholder": "Select profile file (.tar.gz)"
+    },
+    "created-title": "Profile Created",
+    "created-description": "Profile '{profile}' has been created successfully.",
+    "switched-title": "Profile Switched",
+    "switched-description": "Switched to profile '{profile}'. Reloading shell...",
+    "renamed-title": "Profile Renamed",
+    "renamed-description": "Profile renamed from '{old}' to '{new}'.",
+    "deleted-title": "Profile Deleted",
+    "deleted-description": "Profile '{profile}' has been deleted.",
+    "exported-title": "Profile Exported",
+    "exported-description": "Profile exported to {file}",
+    "imported-title": "Profile Imported",
+    "imported-description": "Profile '{profile}' imported successfully.",
+    "error-title": "Profile Error",
+    "error-exists": "A profile with this name already exists.",
+    "error-create": "Failed to create profile. Make sure the name is unique.",
+    "error-switch": "Failed to switch profile.",
+    "error-rename": "Failed to rename profile.",
+    "error-delete": "Failed to delete profile.",
+    "error-export": "Failed to export profile.",
+    "error-import": "Failed to import profile."
   },
   "settings": {
     "about": {

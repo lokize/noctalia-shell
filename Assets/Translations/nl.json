@@ -974,6 +974,62 @@
     "suspend": "Onderbreken",
     "title": "Sessie-menu"
   },
+  "profiles": {
+    "title": "Profielen",
+    "description": "Maak en beheer configuratieprofielen om snel tussen verschillende instellingen te wisselen.",
+    "current-profile": "Huidig profiel: {profile}",
+    "active": "Actief",
+    "default": "Standaardprofiel",
+    "custom": "Aangepast profiel",
+    "switch": "Wisselen",
+    "create-new": "Profiel aanmaken",
+    "import": "Importeren",
+    "export": "Exporteren",
+    "export-current": "Huidig profiel exporteren",
+    "create-dialog": {
+      "title": "Nieuw profiel aanmaken",
+      "description": "Voer een naam in voor uw nieuwe profiel. U kunt instellingen kopiëren van het huidige profiel of beginnen met standaardwaarden.",
+      "name-placeholder": "Profielnaam",
+      "copy-current": "Instellingen kopiëren van huidig profiel"
+    },
+    "rename-dialog": {
+      "title": "Profiel hernoemen"
+    },
+    "delete-dialog": {
+      "title": "Profiel verwijderen",
+      "description": "Weet u zeker dat u het profiel '{profile}' wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt."
+    },
+    "export-dialog": {
+      "title": "Profiel exporteren",
+      "description": "Exporteer de huidige profielconfiguratie naar een bestand voor back-up of delen."
+    },
+    "import-dialog": {
+      "title": "Profiel importeren",
+      "description": "Importeer een profiel uit een eerder geëxporteerd bestand.",
+      "name-placeholder": "Naam voor geïmporteerd profiel",
+      "file-placeholder": "Selecteer profielbestand (.tar.gz)"
+    },
+    "created-title": "Profiel aangemaakt",
+    "created-description": "Profiel '{profile}' is succesvol aangemaakt.",
+    "switched-title": "Profiel gewisseld",
+    "switched-description": "Gewisseld naar profiel '{profile}'. Shell wordt herladen...",
+    "renamed-title": "Profiel hernoemd",
+    "renamed-description": "Profiel hernoemd van '{old}' naar '{new}'.",
+    "deleted-title": "Profiel verwijderd",
+    "deleted-description": "Profiel '{profile}' is verwijderd.",
+    "exported-title": "Profiel geëxporteerd",
+    "exported-description": "Profiel geëxporteerd naar {file}",
+    "imported-title": "Profiel geïmporteerd",
+    "imported-description": "Profiel '{profile}' succesvol geïmporteerd.",
+    "error-title": "Profielfout",
+    "error-exists": "Er bestaat al een profiel met deze naam.",
+    "error-create": "Aanmaken van profiel mislukt. Zorg ervoor dat de naam uniek is.",
+    "error-switch": "Wisselen van profiel mislukt.",
+    "error-rename": "Hernoemen van profiel mislukt.",
+    "error-delete": "Verwijderen van profiel mislukt.",
+    "error-export": "Exporteren van profiel mislukt.",
+    "error-import": "Importeren van profiel mislukt."
+  },
   "settings": {
     "about": {
       "contributors": {

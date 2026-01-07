@@ -96,6 +96,10 @@ Item {
     DockTab {}
   }
   Component {
+    id: profilesTab
+    ProfilesTab {}
+  }
+  Component {
     id: notificationsTab
     NotificationsTab {}
   }
@@ -255,6 +259,12 @@ Item {
             "label": "settings.hooks.title",
             "icon": "settings-hooks",
             "source": hooksTab
+          },
+          {
+            "id": SettingsPanel.Tab.Profiles,
+            "label": "profiles.title",
+            "icon": "users",
+            "source": profilesTab
           },
           {
             "id": SettingsPanel.Tab.About,

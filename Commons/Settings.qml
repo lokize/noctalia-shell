@@ -30,7 +30,9 @@ Singleton {
   readonly property string shellName: "noctalia"
   readonly property string configDir: Quickshell.env("NOCTALIA_CONFIG_DIR") || (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/" + shellName + "/"
   readonly property string cacheDir: Quickshell.env("NOCTALIA_CACHE_DIR") || (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/" + shellName + "/"
-  readonly property string settingsFile: Quickshell.env("NOCTALIA_SETTINGS_FILE") || (configDir + "settings.json")
+  
+  // Current settings file - can change based on active profile
+  property string settingsFile: ""
   readonly property string defaultLocation: "Tokyo"
   readonly property string defaultAvatar: Quickshell.env("HOME") + "/.face"
   readonly property string defaultVideosDirectory: Quickshell.env("HOME") + "/Videos"
@@ -39,6 +41,21 @@ Singleton {
   // Signal emitted when settings are loaded after startupcale changes
   signal settingsLoaded
   signal settingsSaved
+
+  // Wait for ProfileService to load before loading settings
+  Connections {
+    target: ProfileService
+    function onProfilesLoaded() {
+      // Get the active profile and load its settings
+      var activeProfile = ProfileService.currentProfile || "default";
+      var profilePath = ProfileService.getProfileSettingsPath(activeProfile);
+      
+      Logger.i("Settings", "Loading profile on startup:", activeProfile);
+      Logger.i("Settings", "Settings path:", profilePath);
+      
+      root.settingsFile = profilePath;
+    }
+  }
 
   // -----------------------------------------------------
   // -----------------------------------------------------
@@ -86,7 +103,7 @@ Singleton {
 
   FileView {
     id: settingsFileView
-    path: directoriesCreated ? settingsFile : undefined
+    path: (directoriesCreated && settingsFile !== "") ? settingsFile : undefined
     printErrors: false
     watchChanges: true
     onAdapterUpdated: saveTimer.start()
@@ -774,12 +791,60 @@ Singleton {
   // -----------------------------------------------------
   // Public function to trigger immediate settings saving
   function saveImmediate() {
+    Logger.i("Settings", "Saving settings to:", settingsFileView.path);
     settingsFileView.writeAdapter();
     // Write to fallback location if set
     if (Quickshell.env("NOCTALIA_SETTINGS_FALLBACK")) {
       settingsFallbackFileView.writeAdapter();
     }
     root.settingsSaved(); // Emit signal after saving
+  }
+
+  // -----------------------------------------------------
+  // Load settings from a specific profile
+  function loadFromProfile(profileName) {
+    Logger.i("Settings", "Loading settings from profile:", profileName);
+    
+    // Get settings path for profile
+    var profileSettingsPath = ProfileService.getProfileSettingsPath(profileName);
+    
+    // Update the settings file path
+    root.settingsFile = profileSettingsPath;
+    
+    // Force reload from new path by clearing and resetting
+    settingsFileView.path = "";
+    settingsFileView.adapter = null;
+    
+    Qt.callLater(function() {
+      settingsFileView.path = profileSettingsPath;
+      settingsFileView.adapter = adapter;
+      settingsFileView.reload();
+    });
+  }
+
+  // -----------------------------------------------------
+  // Save current settings to a specific profile
+  function saveToProfile(profileName) {
+    Logger.i("Settings", "Saving settings to profile:", profileName);
+    
+    var profileSettingsPath = ProfileService.getProfileSettingsPath(profileName);
+    
+    // Create a temporary FileView to write to that profile
+    var tempFileView = Qt.createQmlObject(`
+      import Quickshell.Io
+      FileView {
+        path: "${profileSettingsPath}"
+        adapter: null
+        printErrors: false
+        watchChanges: false
+      }
+    `, root, "TempProfileFileView");
+    
+    tempFileView.adapter = adapter;
+    tempFileView.writeAdapter();
+    tempFileView.destroy();
+    
+    Logger.i("Settings", "Saved settings to profile:", profileName);
   }
 
   // -----------------------------------------------------

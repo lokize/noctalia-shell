@@ -974,6 +974,62 @@
     "suspend": "サスペンド",
     "title": "セッションメニュー"
   },
+  "profiles": {
+    "title": "プロファイル",
+    "description": "設定プロファイルを作成・管理して、異なる設定間で素早く切り替えます。",
+    "current-profile": "現在のプロファイル: {profile}",
+    "active": "アクティブ",
+    "default": "デフォルトプロファイル",
+    "custom": "カスタムプロファイル",
+    "switch": "切り替え",
+    "create-new": "プロファイルを作成",
+    "import": "インポート",
+    "export": "エクスポート",
+    "export-current": "現在のプロファイルをエクスポート",
+    "create-dialog": {
+      "title": "新しいプロファイルを作成",
+      "description": "新しいプロファイルの名前を入力してください。現在のプロファイルから設定をコピーするか、デフォルト値から始めることができます。",
+      "name-placeholder": "プロファイル名",
+      "copy-current": "現在のプロファイルから設定をコピー"
+    },
+    "rename-dialog": {
+      "title": "プロファイル名を変更"
+    },
+    "delete-dialog": {
+      "title": "プロファイルを削除",
+      "description": "プロファイル'{profile}'を削除してもよろしいですか？この操作は元に戻せません。"
+    },
+    "export-dialog": {
+      "title": "プロファイルをエクスポート",
+      "description": "現在のプロファイル設定をバックアップまたは共有用のファイルにエクスポートします。"
+    },
+    "import-dialog": {
+      "title": "プロファイルをインポート",
+      "description": "以前にエクスポートしたファイルからプロファイルをインポートします。",
+      "name-placeholder": "インポートするプロファイルの名前",
+      "file-placeholder": "プロファイルファイルを選択 (.tar.gz)"
+    },
+    "created-title": "プロファイルを作成しました",
+    "created-description": "プロファイル'{profile}'が正常に作成されました。",
+    "switched-title": "プロファイルを切り替えました",
+    "switched-description": "プロファイル'{profile}'に切り替えました。シェルを再読み込みしています...",
+    "renamed-title": "プロファイル名を変更しました",
+    "renamed-description": "プロファイル名を'{old}'から'{new}'に変更しました。",
+    "deleted-title": "プロファイルを削除しました",
+    "deleted-description": "プロファイル'{profile}'が削除されました。",
+    "exported-title": "プロファイルをエクスポートしました",
+    "exported-description": "プロファイルを{file}にエクスポートしました",
+    "imported-title": "プロファイルをインポートしました",
+    "imported-description": "プロファイル'{profile}'が正常にインポートされました。",
+    "error-title": "プロファイルエラー",
+    "error-exists": "この名前のプロファイルは既に存在します。",
+    "error-create": "プロファイルの作成に失敗しました。名前が一意であることを確認してください。",
+    "error-switch": "プロファイルの切り替えに失敗しました。",
+    "error-rename": "プロファイル名の変更に失敗しました。",
+    "error-delete": "プロファイルの削除に失敗しました。",
+    "error-export": "プロファイルのエクスポートに失敗しました。",
+    "error-import": "プロファイルのインポートに失敗しました。"
+  },
   "settings": {
     "about": {
       "contributors": {

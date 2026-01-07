@@ -974,6 +974,62 @@
     "suspend": "挂起",
     "title": "会话菜单"
   },
+  "profiles": {
+    "title": "配置文件",
+    "description": "创建和管理配置文件，以在不同设置之间快速切换。",
+    "current-profile": "当前配置文件：{profile}",
+    "active": "活跃",
+    "default": "默认配置文件",
+    "custom": "自定义配置文件",
+    "switch": "切换",
+    "create-new": "创建配置文件",
+    "import": "导入",
+    "export": "导出",
+    "export-current": "导出当前配置文件",
+    "create-dialog": {
+      "title": "创建新配置文件",
+      "description": "输入新配置文件的名称。您可以从当前配置文件复制设置或从默认值开始。",
+      "name-placeholder": "配置文件名称",
+      "copy-current": "从当前配置文件复制设置"
+    },
+    "rename-dialog": {
+      "title": "重命名配置文件"
+    },
+    "delete-dialog": {
+      "title": "删除配置文件",
+      "description": "您确定要删除配置文件“{profile}”吗？此操作无法撤销。"
+    },
+    "export-dialog": {
+      "title": "导出配置文件",
+      "description": "将当前配置文件配置导出到文件以便备份或共享。"
+    },
+    "import-dialog": {
+      "title": "导入配置文件",
+      "description": "从以前导出的文件中导入配置文件。",
+      "name-placeholder": "导入配置文件的名称",
+      "file-placeholder": "选择配置文件 (.tar.gz)"
+    },
+    "created-title": "配置文件已创建",
+    "created-description": "配置文件“{profile}”已成功创建。",
+    "switched-title": "配置文件已切换",
+    "switched-description": "已切换到配置文件“{profile}”。正在重新加载外壳...",
+    "renamed-title": "配置文件已重命名",
+    "renamed-description": "配置文件已从“{old}”重命名为“{new}”。",
+    "deleted-title": "配置文件已删除",
+    "deleted-description": "配置文件“{profile}”已被删除。",
+    "exported-title": "配置文件已导出",
+    "exported-description": "配置文件已导出到{file}",
+    "imported-title": "配置文件已导入",
+    "imported-description": "配置文件“{profile}”已成功导入。",
+    "error-title": "配置文件错误",
+    "error-exists": "已存在同名的配置文件。",
+    "error-create": "创建配置文件失败。请确保名称是唯一的。",
+    "error-switch": "切换配置文件失败。",
+    "error-rename": "重命名配置文件失败。",
+    "error-delete": "删除配置文件失败。",
+    "error-export": "导出配置文件失败。",
+    "error-import": "导入配置文件失败。"
+  },
   "settings": {
     "about": {
       "contributors": {

@@ -996,6 +996,62 @@
     "suspend": "Suspender",
     "title": "Menu da Sessão"
   },
+  "profiles": {
+    "title": "Perfis",
+    "description": "Crie e gerencie perfis de configuração para alternar rapidamente entre diferentes configurações.",
+    "current-profile": "Perfil atual: {profile}",
+    "active": "Ativo",
+    "default": "Perfil padrão",
+    "custom": "Perfil personalizado",
+    "switch": "Trocar",
+    "create-new": "Criar Perfil",
+    "import": "Importar",
+    "export": "Exportar",
+    "export-current": "Exportar Perfil Atual",
+    "create-dialog": {
+      "title": "Criar Novo Perfil",
+      "description": "Digite um nome para seu novo perfil. Você pode copiar as configurações do perfil atual ou começar com as configurações padrão.",
+      "name-placeholder": "Nome do perfil",
+      "copy-current": "Copiar configurações do perfil atual"
+    },
+    "rename-dialog": {
+      "title": "Renomear Perfil"
+    },
+    "delete-dialog": {
+      "title": "Excluir Perfil",
+      "description": "Tem certeza que deseja excluir o perfil '{profile}'? Esta ação não pode ser desfeita."
+    },
+    "export-dialog": {
+      "title": "Exportar Perfil",
+      "description": "Exporte a configuração do perfil atual para um arquivo para backup ou compartilhamento."
+    },
+    "import-dialog": {
+      "title": "Importar Perfil",
+      "description": "Importe um perfil de um arquivo exportado anteriormente.",
+      "name-placeholder": "Nome para o perfil importado",
+      "file-placeholder": "Selecione o arquivo do perfil (.tar.gz)"
+    },
+    "created-title": "Perfil Criado",
+    "created-description": "Perfil '{profile}' foi criado com sucesso.",
+    "switched-title": "Perfil Alternado",
+    "switched-description": "Alternado para o perfil '{profile}'. Recarregando shell...",
+    "renamed-title": "Perfil Renomeado",
+    "renamed-description": "Perfil renomeado de '{old}' para '{new}'.",
+    "deleted-title": "Perfil Excluído",
+    "deleted-description": "Perfil '{profile}' foi excluído.",
+    "exported-title": "Perfil Exportado",
+    "exported-description": "Perfil exportado para {file}",
+    "imported-title": "Perfil Importado",
+    "imported-description": "Perfil '{profile}' importado com sucesso.",
+    "error-title": "Erro no Perfil",
+    "error-exists": "Já existe um perfil com este nome.",
+    "error-create": "Falha ao criar perfil. Certifique-se de que o nome é único.",
+    "error-switch": "Falha ao trocar perfil.",
+    "error-rename": "Falha ao renomear perfil.",
+    "error-delete": "Falha ao excluir perfil.",
+    "error-export": "Falha ao exportar perfil.",
+    "error-import": "Falha ao importar perfil."
+  },
   "settings": {
     "about": {
       "contributors": {

@@ -80,6 +80,11 @@ Singleton {
 
     function onPluginsChanged() {
       if (!root.initialized) {
+        if (!Settings.isLoaded) {
+          Logger.d("PluginService", "Waiting for Settings to load before initializing plugins");
+          return;
+        }
+        
         if (root.pluginContainer) {
           // Container already available, init now
           root.init();
@@ -91,8 +96,23 @@ Singleton {
       }
     }
   }
+// Listen for language changes to reload plugin translations
+  Connections {
+    target: Settings
+    
+    function onSettingsLoaded() {
+      Logger.d("PluginService", "Settings loaded, checking if plugins need initialization");
+      
+      if (!root.initialized && PluginRegistry.plugins.length > 0) {
+        if (root.pluginContainer) {
+          root.init();
+        } else {
+          root.needsInit = true;
+        }
+      }
+    }
+  }
 
-  // Listen for language changes to reload plugin translations
   Connections {
     target: I18n
 
