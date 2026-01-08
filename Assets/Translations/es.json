@@ -999,6 +999,8 @@
   "profiles": {
     "title": "Perfiles",
     "description": "Crea y gestiona perfiles de configuración para cambiar rápidamente entre diferentes configuraciones.",
+    "count-singular": "perfil",
+    "count-plural": "perfiles",
     "current-profile": "Perfil actual: {profile}",
     "active": "Activo",
     "default": "Perfil predeterminado",

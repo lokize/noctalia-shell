@@ -45,11 +45,30 @@ ShellRoot {
     Logger.i("Shell", "---------------------------");
     Logger.i("Shell", "Noctalia Hello!");
 
+    // Check for lock file to prevent multiple instances
+    var lockFile = Settings.configDir + ".noctalia.lock";
+    var checkCmd = Quickshell.exec(["sh", "-c", 
+      "if [ -f " + lockFile + " ] && kill -0 $(cat " + lockFile + ") 2>/dev/null; then " +
+      "echo 'LOCKED'; else echo " + Quickshell.processId + " > " + lockFile + "; echo 'OK'; fi"
+    ]);
+    
+    if (checkCmd.stdout.trim() === "LOCKED") {
+      Logger.e("Shell", "Another Noctalia Shell instance is already running. Exiting...");
+      Qt.quit();
+      return;
+    }
+
     // Initialize plugin system early so Settings can validate plugin widgets
     PluginRegistry.init();
     
     // Initialize profile system
     ProfileService.ensureProfilesDirectory();
+  }
+  
+  Component.onDestruction: {
+    // Remove lock file on exit
+    var lockFile = Settings.configDir + ".noctalia.lock";
+    Quickshell.exec(["rm", "-f", lockFile]);
   }
 
   Connections {

@@ -1004,6 +1004,8 @@
   "profiles": {
     "title": "Profiles",
     "description": "Create and manage configuration profiles to quickly switch between different setups.",
+    "count-singular": "profile",
+    "count-plural": "profiles",
     "current-profile": "Current profile: {profile}",
     "active": "Active",
     "default": "Default profile",

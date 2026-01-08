@@ -977,6 +977,8 @@
   "profiles": {
     "title": "Profielen",
     "description": "Maak en beheer configuratieprofielen om snel tussen verschillende instellingen te wisselen.",
+    "count-singular": "profiel",
+    "count-plural": "profielen",
     "current-profile": "Huidig profiel: {profile}",
     "active": "Actief",
     "default": "Standaardprofiel",

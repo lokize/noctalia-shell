@@ -977,6 +977,8 @@
   "profiles": {
     "title": "プロファイル",
     "description": "設定プロファイルを作成・管理して、異なる設定間で素早く切り替えます。",
+    "count-singular": "プロファイル",
+    "count-plural": "プロファイル",
     "current-profile": "現在のプロファイル: {profile}",
     "active": "アクティブ",
     "default": "デフォルトプロファイル",

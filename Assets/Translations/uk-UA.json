@@ -607,7 +607,6 @@
     "widget-settings": "Налаштування віджета"
   },
   "currency-converter": {
-    "error": "Помилка",
     "error": {
       "invalid-currency": "Недійсна валюта",
       "network": "Помилка мережі",
@@ -1028,7 +1027,9 @@
     "error-rename": "Не вдалося перейменувати профіль.",
     "error-delete": "Не вдалося видалити профіль.",
     "error-export": "Не вдалося експортувати профіль.",
-    "error-import": "Не вдалося імпортувати профіль."
+    "error-import": "Не вдалося імпортувати профіль.",
+    "count-singular": "профіль",
+    "count-plural": "профілів"
   },
   "settings": {
     "about": {

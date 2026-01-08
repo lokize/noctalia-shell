@@ -49,20 +49,42 @@ ColumnLayout {
 
   // Current profile indicator
   NBox {
+    id: currentProfileBox
     Layout.fillWidth: true
     Layout.minimumHeight: 60
     Layout.topMargin: Style.marginL
+    
+    property string currentProfileIcon: ProfileService.profileIcons[ProfileService.currentProfile] || "user"
+    
+    Connections {
+      target: ProfileService
+      function onProfileIconsChanged() {
+        currentProfileBox.currentProfileIcon = ProfileService.profileIcons[ProfileService.currentProfile] || "user";
+      }
+      function onProfileChanged(profileName) {
+        currentProfileBox.currentProfileIcon = ProfileService.profileIcons[profileName] || "user";
+      }
+    }
 
     RowLayout {
       anchors.fill: parent
       anchors.margins: Style.marginM
       spacing: Style.marginM
 
-      NIcon {
-        icon: "user-check"
+      Rectangle {
+        width: 36
+        height: 36
+        radius: 18
         color: Color.mPrimary
-        pointSize: Style.fontSizeL
+        opacity: 0.2
         Layout.alignment: Qt.AlignVCenter
+        
+        NIcon {
+          icon: currentProfileBox.currentProfileIcon
+          color: Color.mPrimary
+          pointSize: Style.fontSizeL
+          anchors.centerIn: parent
+        }
       }
 
       NText {
@@ -106,6 +128,14 @@ ColumnLayout {
         property var profileInfo: ProfileService.getProfileInfo(modelData)
         property bool isActive: profileInfo.isActive
         property bool isDefault: profileInfo.isDefault
+        property string profileIcon: ProfileService.profileIcons[modelData] || "user"
+        
+        Connections {
+          target: ProfileService
+          function onProfileIconsChanged() {
+            profileIcon = ProfileService.profileIcons[modelData] || "user";
+          }
+        }
 
         NBox {
           anchors.fill: parent
@@ -116,11 +146,20 @@ ColumnLayout {
             spacing: Style.marginM
 
             // Profile icon
-            NIcon {
-              icon: isActive ? "user-check" : (isDefault ? "home" : "user")
-              color: isActive ? Color.mPrimary : Color.mOnSurfaceVariant
-              pointSize: Style.fontSizeXL
+            Rectangle {
+              width: 36
+              height: 36
+              radius: 18
+              color: Color.mPrimary
+              opacity: 0.15
               Layout.alignment: Qt.AlignVCenter
+              
+              NIcon {
+                icon: profileIcon
+                color: isActive ? Color.mPrimary : Color.mOnSurfaceVariant
+                pointSize: Style.fontSizeL
+                anchors.centerIn: parent
+              }
             }
 
             // Profile info
@@ -255,11 +294,13 @@ ColumnLayout {
 
     property string profileName: ""
     property bool copyFromCurrent: true
+    property string selectedIcon: "user"
     property bool profileExists: ProfileService.profiles.indexOf(profileName.trim()) !== -1
 
     function open() {
       profileName = "";
       copyFromCurrent = true;
+      selectedIcon = "user";
       createDialog.visible = true;
       nameInput.forceActiveFocus();
     }
@@ -316,6 +357,60 @@ ColumnLayout {
         checked: createDialog.copyFromCurrent
         onToggled: createDialog.copyFromCurrent = checked
       }
+      
+      // Icon Selector
+      ColumnLayout {
+        Layout.fillWidth: true
+        spacing: Style.marginS
+        
+        NText {
+          text: "Profile Icon"
+          color: Color.mOnSurface
+          font.weight: Font.Medium
+        }
+        
+        // Icon Grid
+        GridLayout {
+          Layout.fillWidth: true
+          columns: 10
+          rowSpacing: Style.marginXS
+          columnSpacing: Style.marginXS
+          
+          Repeater {
+            model: ProfileService.availableIcons
+            
+            Rectangle {
+              Layout.preferredWidth: 40
+              Layout.preferredHeight: 40
+              Layout.fillWidth: true
+              radius: Style.radiusS
+              color: createDialog.selectedIcon === modelData ? Color.mPrimary : Color.mSurfaceVariant
+              border.width: Style.borderS
+              border.color: createDialog.selectedIcon === modelData ? Color.mPrimary : Color.mOutline
+              
+              NIcon {
+                icon: modelData
+                color: createDialog.selectedIcon === modelData ? Color.mOnPrimary : Color.mOnSurfaceVariant
+                pointSize: Style.fontSizeM
+                anchors.centerIn: parent
+              }
+              
+              MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                hoverEnabled: true
+                onEntered: parent.scale = 1.1
+                onExited: parent.scale = 1.0
+                onClicked: createDialog.selectedIcon = modelData
+              }
+              
+              Behavior on scale {
+                NumberAnimation { duration: 100 }
+              }
+            }
+          }
+        }
+      }
 
       RowLayout {
         Layout.fillWidth: true
@@ -333,7 +428,8 @@ ColumnLayout {
           text: I18n.tr("common.create")
           enabled: createDialog.profileName.trim() !== "" && !createDialog.profileExists
           onClicked: {
-            if (ProfileService.createProfile(createDialog.profileName, createDialog.copyFromCurrent)) {
+            Logger.i("ProfilesTab", "Creating profile with icon:", createDialog.selectedIcon);
+            if (ProfileService.createProfile(createDialog.profileName, createDialog.copyFromCurrent, createDialog.selectedIcon)) {
               ToastService.showNotice(
                 I18n.tr("profiles.created-title"),
                 I18n.tr("profiles.created-description", {
@@ -357,16 +453,18 @@ ColumnLayout {
   Popup {
     id: renameDialog
     anchors.centerIn: parent
-    width: Math.min(400, parent.width - Style.marginXL * 2)
+    width: Math.min(500, parent.width - Style.marginXL * 2)
     modal: true
     padding: Style.marginL
 
     property string oldName: ""
     property string newName: ""
+    property string selectedIcon: "user"
 
     function open(profileName) {
       oldName = profileName;
       newName = profileName;
+      selectedIcon = ProfileService.getProfileIcon(profileName);
       renameDialog.visible = true;
       renameInput.forceActiveFocus();
       renameInput.selectAll();
@@ -401,6 +499,60 @@ ColumnLayout {
           }
         }
       }
+      
+      // Icon Selector
+      ColumnLayout {
+        Layout.fillWidth: true
+        spacing: Style.marginS
+        
+        NText {
+          text: "Profile Icon"
+          color: Color.mOnSurface
+          font.weight: Font.Medium
+        }
+        
+        // Icon Grid
+        GridLayout {
+          Layout.fillWidth: true
+          columns: 10
+          rowSpacing: Style.marginXS
+          columnSpacing: Style.marginXS
+          
+          Repeater {
+            model: ProfileService.availableIcons
+            
+            Rectangle {
+              Layout.preferredWidth: 40
+              Layout.preferredHeight: 40
+              Layout.fillWidth: true
+              radius: Style.radiusS
+              color: renameDialog.selectedIcon === modelData ? Color.mPrimary : Color.mSurfaceVariant
+              border.width: Style.borderS
+              border.color: renameDialog.selectedIcon === modelData ? Color.mPrimary : Color.mOutline
+              
+              NIcon {
+                icon: modelData
+                color: renameDialog.selectedIcon === modelData ? Color.mOnPrimary : Color.mOnSurfaceVariant
+                pointSize: Style.fontSizeM
+                anchors.centerIn: parent
+              }
+              
+              MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                hoverEnabled: true
+                onEntered: parent.scale = 1.1
+                onExited: parent.scale = 1.0
+                onClicked: renameDialog.selectedIcon = modelData
+              }
+              
+              Behavior on scale {
+                NumberAnimation { duration: 100 }
+              }
+            }
+          }
+        }
+      }
 
       RowLayout {
         Layout.fillWidth: true
@@ -415,24 +567,35 @@ ColumnLayout {
 
         NButton {
           id: renameButton
-          text: I18n.tr("common.rename")
-          enabled: renameDialog.newName.trim() !== "" && renameDialog.newName !== renameDialog.oldName
+          text: I18n.tr("common.save")
+          enabled: renameDialog.newName.trim() !== ""
           onClicked: {
-            if (ProfileService.renameProfile(renameDialog.oldName, renameDialog.newName)) {
-              ToastService.showNotice(
-                I18n.tr("profiles.renamed-title"),
-                I18n.tr("profiles.renamed-description", {
-                  "old": renameDialog.oldName,
-                  "new": renameDialog.newName
-                })
-              );
-              renameDialog.close();
-            } else {
-              ToastService.showError(
-                I18n.tr("profiles.error-title"),
-                I18n.tr("profiles.error-rename")
-              );
+            var needsRename = renameDialog.newName !== renameDialog.oldName;
+            var needsIconUpdate = renameDialog.selectedIcon !== ProfileService.getProfileIcon(renameDialog.oldName);
+            
+            if (needsRename) {
+              if (!ProfileService.renameProfile(renameDialog.oldName, renameDialog.newName)) {
+                ToastService.showError(
+                  I18n.tr("profiles.error-title"),
+                  I18n.tr("profiles.error-rename")
+                );
+                return;
+              }
             }
+            
+            if (needsIconUpdate) {
+              var targetName = needsRename ? renameDialog.newName : renameDialog.oldName;
+              ProfileService.setProfileIcon(targetName, renameDialog.selectedIcon);
+            }
+            
+            ToastService.showNotice(
+              I18n.tr("profiles.renamed-title"),
+              I18n.tr("profiles.renamed-description", {
+                "old": renameDialog.oldName,
+                "new": renameDialog.newName
+              })
+            );
+            renameDialog.close();
           }
         }
       }

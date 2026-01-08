@@ -607,7 +607,6 @@
     "widget-settings": "Sazkariyên alavê"
   },
   "currency-converter": {
-    "error": "Xeletî",
     "error": {
       "invalid-currency": "Pereyê nederbasdar",
       "network": "Xeletiya torê",
@@ -1028,7 +1027,9 @@
     "error-rename": "Navê profîlê nehat guhartin.",
     "error-delete": "Jebîrina profîlê ser neket.",
     "error-export": "Derînanê profîlê ser neket.",
-    "error-import": "Hînanê profîlê ser neket."
+    "error-import": "Hînanê profîlê ser neket.",
+    "count-singular": "profîl",
+    "count-plural": "profîl"
   },
   "settings": {
     "about": {

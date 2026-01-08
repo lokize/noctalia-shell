@@ -607,7 +607,6 @@
     "widget-settings": "Araç takımı ayarları"
   },
   "currency-converter": {
-    "error": "Hata",
     "error": {
       "invalid-currency": "Geçersiz para birimi",
       "network": "Ağ hatası",
@@ -1028,7 +1027,9 @@
     "error-rename": "Profil yeniden adlandırılamadı.",
     "error-delete": "Profil silinemedi.",
     "error-export": "Profil dışa aktarılamadı.",
-    "error-import": "Profil içe aktarılamadı."
+    "error-import": "Profil içe aktarılamadı.",
+    "count-singular": "profil",
+    "count-plural": "profil"
   },
   "settings": {
     "about": {

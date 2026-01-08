@@ -607,7 +607,6 @@
     "widget-settings": "Ustawienia widżetu"
   },
   "currency-converter": {
-    "error": "Błąd",
     "error": {
       "invalid-currency": "Nieprawidłowa waluta",
       "network": "Błąd sieci",
@@ -1028,7 +1027,9 @@
     "error-rename": "Nie udało się zmienić nazwy profilu.",
     "error-delete": "Nie udało się usunąć profilu.",
     "error-export": "Nie udało się wyeksportować profilu.",
-    "error-import": "Nie udało się zaimportować profilu."
+    "error-import": "Nie udało się zaimportować profilu.",
+    "count-singular": "profil",
+    "count-plural": "profili"
   },
   "settings": {
     "about": {

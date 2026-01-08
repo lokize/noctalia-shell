@@ -980,6 +980,8 @@
   "profiles": {
     "title": "Profils",
     "description": "Créez et gérez des profils de configuration pour basculer rapidement entre différentes configurations.",
+    "count-singular": "profil",
+    "count-plural": "profils",
     "current-profile": "Profil actuel : {profile}",
     "active": "Actif",
     "default": "Profil par défaut",

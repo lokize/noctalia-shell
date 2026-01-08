@@ -977,6 +977,8 @@
   "profiles": {
     "title": "Profile",
     "description": "Erstellen und verwalten Sie Konfigurationsprofile, um schnell zwischen verschiedenen Einstellungen zu wechseln.",
+    "count-singular": "Profil",
+    "count-plural": "Profile",
     "current-profile": "Aktuelles Profil: {profile}",
     "active": "Aktiv",
     "default": "Standardprofil",

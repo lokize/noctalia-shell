@@ -11,10 +11,22 @@ Singleton {
   // Current active profile
   property string currentProfile: "default"
   property var profiles: [] // Array of profile names
+  property var profileIcons: ({}) // Map of profile names to icons
   property bool isLoaded: false
 
   readonly property string profilesDir: Settings.configDir + "profiles/"
   readonly property string profilesFile: Settings.configDir + "profiles.json"
+  
+  // Available profile icons
+  readonly property var availableIcons: [
+    "user", "user-circle", "user-star", "user-heart", "users", "user-code", "user-shield", "user-bolt",
+    "briefcase", "device-laptop", "device-gamepad", "device-desktop", "device-mobile", "device-tablet", "device-tv", "devices",
+    "home", "building", "school", "hospital", "building-store", "building-bank", "building-factory", "building-warehouse",
+    "rocket", "heart", "star", "sparkles", "flame", "bolt", "cloud", "umbrella",
+    "palette", "brush", "music", "headphones", "microphone", "photo", "camera", "video",
+    "code", "terminal", "brand-github", "git-branch", "brand-gitlab", "brand-python", "brand-javascript", "brand-react",
+    "coffee", "pizza", "moon", "sun", "planet", "atom", "trophy", "medal"
+  ]
 
   signal profileChanged(string profileName)
   signal profileCreated(string profileName)
@@ -48,15 +60,36 @@ Singleton {
       id: profilesAdapter
       property string activeProfile: "default"
       property list<var> profilesList: []
+      property var profileIcons: ({})
     }
 
     onLoaded: {
       root.currentProfile = profilesAdapter.activeProfile || "default";
       root.profiles = profilesAdapter.profilesList || ["default"];
       
+      // Load icons and ensure all profiles have icons
+      var icons = profilesAdapter.profileIcons || {};
+      var needsSave = false;
+      
       // Ensure default profile exists
       if (root.profiles.indexOf("default") === -1) {
         root.profiles.push("default");
+      }
+      
+      // Ensure all profiles have icons (assign default icon if missing)
+      for (var i = 0; i < root.profiles.length; i++) {
+        var profileName = root.profiles[i];
+        if (!icons[profileName]) {
+          icons[profileName] = "user";
+          needsSave = true;
+        }
+      }
+      
+      // Assign the icons object (triggers property change)
+      root.profileIcons = icons;
+      
+      if (needsSave) {
+        saveProfilesMetadata();
       }
 
       // Ensure current profile exists
@@ -65,6 +98,7 @@ Singleton {
       }
 
       Logger.i("ProfileService", "Loaded profiles:", root.profiles);
+      Logger.i("ProfileService", "Profile icons:", JSON.stringify(root.profileIcons));
       Logger.i("ProfileService", "Active profile:", root.currentProfile);
       
       root.isLoaded = true;
@@ -75,6 +109,7 @@ Singleton {
       Logger.i("ProfileService", "No profiles file found, creating default");
       root.currentProfile = "default";
       root.profiles = ["default"];
+      root.profileIcons = {"default": "user"};
       root.isLoaded = true;
       saveProfilesMetadata();
       root.profilesLoaded();
@@ -85,8 +120,38 @@ Singleton {
   function saveProfilesMetadata() {
     profilesAdapter.activeProfile = root.currentProfile;
     profilesAdapter.profilesList = root.profiles;
+    profilesAdapter.profileIcons = root.profileIcons;
+    Logger.d("ProfileService", "Saving profiles metadata:");
+    Logger.d("ProfileService", "  - activeProfile:", root.currentProfile);
+    Logger.d("ProfileService", "  - profilesList:", JSON.stringify(root.profiles));
+    Logger.d("ProfileService", "  - profileIcons:", JSON.stringify(root.profileIcons));
     profilesFileView.writeAdapter();
-    Logger.d("ProfileService", "Saved profiles metadata");
+    Logger.d("ProfileService", "Profiles metadata written to file");
+  }
+  
+  // Get icon for a profile
+  function getProfileIcon(profileName) {
+    return root.profileIcons[profileName] || "user";
+  }
+  
+  // Set icon for a profile
+  function setProfileIcon(profileName, icon) {
+    if (root.profiles.indexOf(profileName) === -1) {
+      Logger.e("ProfileService", "Profile does not exist:", profileName);
+      return false;
+    }
+    
+    // Create a new object to trigger property change signal
+    var newIcons = {};
+    for (var key in root.profileIcons) {
+      newIcons[key] = root.profileIcons[key];
+    }
+    newIcons[profileName] = icon;
+    root.profileIcons = newIcons;
+    
+    Logger.i("ProfileService", "Set icon for", profileName, "to", icon);
+    saveProfilesMetadata();
+    return true;
   }
 
   // Get settings file path for a profile
@@ -106,13 +171,21 @@ Singleton {
   }
 
   // Create a new profile
-  function createProfile(profileName, copyFromCurrent) {
+  function createProfile(profileName, copyFromCurrent, icon) {
+    Logger.i("ProfileService", "createProfile called with:", profileName, copyFromCurrent, icon);
+    
     if (!profileName || profileName.trim() === "") {
       Logger.e("ProfileService", "Invalid profile name");
       return false;
     }
 
     profileName = profileName.trim();
+    if (!icon) {
+      icon = "user";
+      Logger.w("ProfileService", "No icon provided, using default: user");
+    } else {
+      Logger.i("ProfileService", "Using provided icon:", icon);
+    }
 
     // Check if profile already exists
     if (root.profiles.indexOf(profileName) !== -1) {
@@ -166,6 +239,21 @@ Singleton {
     var newProfiles = root.profiles.slice();
     newProfiles.push(profileName);
     root.profiles = newProfiles;
+    
+    // Set profile icon - create new object to trigger property change
+    var newIcons = {};
+    for (var key in root.profileIcons) {
+      newIcons[key] = root.profileIcons[key];
+    }
+    newIcons[profileName] = icon;
+    
+    Logger.i("ProfileService", "Before assignment - profileIcons:", JSON.stringify(root.profileIcons));
+    Logger.i("ProfileService", "New icons object:", JSON.stringify(newIcons));
+    
+    root.profileIcons = newIcons;
+    
+    Logger.i("ProfileService", "After assignment - profileIcons:", JSON.stringify(root.profileIcons));
+    Logger.i("ProfileService", "Created profile:", profileName, "with icon:", icon);
 
     saveProfilesMetadata();
     root.profileCreated(profileName);

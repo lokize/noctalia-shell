@@ -607,7 +607,6 @@
     "widget-settings": "Widget beállítások"
   },
   "currency-converter": {
-    "error": "Hiba",
     "error": {
       "invalid-currency": "Érvénytelen pénznem",
       "network": "Hálózati hiba",
@@ -1028,7 +1027,9 @@
     "error-rename": "A profil átnevezése nem sikerült.",
     "error-delete": "A profil törlése nem sikerült.",
     "error-export": "A profil exportálása nem sikerült.",
-    "error-import": "A profil importálása nem sikerült."
+    "error-import": "A profil importálása nem sikerült.",
+    "count-singular": "profil",
+    "count-plural": "profil"
   },
   "settings": {
     "about": {

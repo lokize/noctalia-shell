@@ -607,7 +607,6 @@
     "widget-settings": "小部件设置"
   },
   "currency-converter": {
-    "error": "错误",
     "error": {
       "invalid-currency": "无效货币",
       "network": "网络错误",
@@ -1028,7 +1027,9 @@
     "error-rename": "重命名配置文件失败。",
     "error-delete": "删除配置文件失败。",
     "error-export": "导出配置文件失败。",
-    "error-import": "导入配置文件失败。"
+    "error-import": "导入配置文件失败。",
+    "count-singular": "个配置文件",
+    "count-plural": "个配置文件"
   },
   "settings": {
     "about": {
